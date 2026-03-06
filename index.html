@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morango & Alecrim — Cardápio</title>
+  <meta name="description" content="Cardápio digital premium da Pizzaria Morango & Alecrim. Sabores autorais, ingredientes selecionados e experiência gastronômica única." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ HERO ═══ -->
+<section class="hero" id="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Pizzaria Artesanal</div>
+    <h1 class="hero-title">
+      <span class="hero-title-line">Morango</span>
+      <span class="hero-title-amp">&amp;</span>
+      <span class="hero-title-line">Alecrim</span>
+    </h1>
+    <p class="hero-subtitle">Onde cada fatia é uma experiência sensorial única.<br>Ingredientes selecionados, sabores que ficam.</p>
+    <a href="#cardapio" class="hero-cta" id="btnExplorar">
+      <span>Explorar Sabores</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+    </a>
+  </div>
+  <div class="hero-scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Role para descobrir</span>
+  </div>
+</section>
+
+<!-- ═══════════════ CATEGORIAS ESTRATÉGICAS ═══ -->
+<section class="categories-section" id="cardapio">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Nosso Cardápio</span>
+      <h2 class="section-title">Uma curadoria de sabores</h2>
+    </div>
+    <div class="category-pills" id="categoryPills">
+      <button class="pill active" data-category="all" id="pillAll">Todos</button>
+      <button class="pill" data-category="top" id="pillTop">⭐ Mais Pedidas</button>
+      <button class="pill" data-category="gourmet" id="pillGourmet">✦ Experiência Gourmet</button>
+      <button class="pill" data-category="autoral" id="pillAutoral">◆ Sabores Autorais</button>
+      <button class="pill" data-category="bebidas" id="pillBebidas">Bebidas</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ GRID DE PRODUTOS ═══ -->
+<section class="products-section">
+  <div class="container">
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- ═══════════ CARRINHO LATERAL ═══ -->
+<div class="cart-backdrop" id="cartBackdrop"></div>
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <button class="cart-close" id="cartClose" aria-label="Fechar carrinho">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <h2 class="cart-title">Seu Pedido</h2>
+    <span class="cart-badge" id="cartBadgePanel">0</span>
+  </div>
+  <div class="cart-freeship" id="cartFreeShip">
+    <div class="freeship-bar-wrap">
+      <div class="freeship-bar" id="freeShipBar" style="width:0%"></div>
+    </div>
+    <p class="freeship-text" id="freeShipText">Adicione <strong>R$ 60,00</strong> para frete grátis 🚀</p>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <div class="cart-empty-icon">🍕</div>
+      <p>Seu carrinho está vazio</p>
+      <span>Adicione itens deliciosos!</span>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-summary">
+      <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">R$ 0,00</span></div>
+      <div class="summary-row"><span>Taxa de entrega</span><span id="cartDelivery">R$ 8,00</span></div>
+      <div class="summary-row summary-total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+    </div>
+    <button class="btn-checkout" id="btnCheckout">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      Finalizar Pedido
+    </button>
+  </div>
+</aside>
+
+<!-- ═══════════ CART BUTTON FLUTUANTE ═══ -->
+<button class="cart-float" id="cartFloat" aria-label="Abrir carrinho">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+  <span class="cart-badge" id="cartBadge">0</span>
+</button>
+
+<!-- ═══════════ ENGRENAGEM ADMIN ═══ -->
+<button class="gear-btn" id="gearBtn" aria-label="Painel administrativo">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+</button>
+
+<!-- ═══════════ MODAL DE SENHA ═══ -->
+<div class="modal-overlay" id="passwordModal">
+  <div class="modal-box">
+    <div class="modal-icon">🔐</div>
+    <h3 class="modal-title">Área Restrita</h3>
+    <p class="modal-desc">Digite a senha para acessar o painel administrativo.</p>
+    <div class="modal-input-wrap">
+      <input type="password" class="modal-input" id="passwordInput" placeholder="••••" maxlength="10" />
+    </div>
+    <p class="modal-error" id="modalError"></p>
+    <div class="modal-actions">
+      <button class="btn-modal-cancel" id="modalCancel">Cancelar</button>
+      <button class="btn-modal-confirm" id="modalConfirm">Entrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PAINEL ADMIN ═══ -->
+<div class="modal-overlay" id="adminPanel">
+  <div class="modal-box admin-box">
+    <div class="admin-header">
+      <h3 class="admin-title">⚙️ Painel Administrativo</h3>
+      <button class="admin-close" id="adminClose">✕</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="products" id="tabProducts">Produtos</button>
+      <button class="admin-tab" data-tab="new" id="tabNew">+ Novo Produto</button>
+    </div>
+    <div class="admin-content" id="adminContent">
+      <!-- Preenchido via JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MODAL UPSELL ═══ -->
+<div class="modal-overlay" id="upsellModal">
+  <div class="modal-box upsell-box">
+    <div class="upsell-header">
+      <h3 id="upsellTitle">Deixa ainda melhor! 🔥</h3>
+      <button class="admin-close" id="upsellClose">✕</button>
+    </div>
+    <div class="upsell-content" id="upsellContent"></div>
+    <div class="upsell-actions">
+      <button class="btn-upsell-skip" id="upsellSkip">Só o básico mesmo</button>
+      <button class="btn-upsell-confirm" id="upsellConfirm">Sim, quero!</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ TOAST ═══ -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
